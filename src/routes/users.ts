@@ -1,4 +1,4 @@
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4, validate as uuidValidate } from 'uuid';
 
 export interface User {
   id: string;
@@ -106,4 +106,8 @@ export async function deleteUser(id: string): Promise<boolean> {
   }
   users.splice(userIndex, 1);
   return Promise.resolve(true);
+}
+
+export function isValidUUID(id: string): boolean {
+  return uuidValidate(id);
 }
